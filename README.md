@@ -44,10 +44,11 @@ The easiest way to run the backend is via Docker on an always-on device in your 
    > **Note:** The Docker Compose file uses `network_mode: "host"` so that Wake-on-LAN broadcast packets can reach the TV on the local network. The server binds to port `8000` directly on the host.
 
 3. **Configure your TV for Remote Power-On**
-   To allow the web remote to turn the TV on from standby:
-   - Go to **Settings > General > Always Ready** and select **"Always Ready without wallpaper"**. This keeps the network interface alive in standby so the TV can receive Wake-on-LAN packets.
-   - Go to **Settings > General > Devices > TV Management > TV On With Mobile** and enable **"Turn on via Wi-Fi"**.
-   - The `TV_MAC` environment variable in `docker-compose.yml` should match your TV's **Ethernet MAC address** (found in Settings > Network > Wired Connection).
+   To allow the web remote to turn the TV on from deep standby:
+   - Go to **Settings > General > Always Ready** and select **"Always Ready without wallpaper"** (or enable **Quick Start+** on older webOS versions). This keeps the network interface alive in standby so the TV can receive Wake-on-LAN packets.
+   - Go to **Settings > General > Devices > TV Management > TV On With Mobile** (or **External Devices > Mobile TV On**) and enable **"Turn on via Wi-Fi"** (this controls Wake-on-LAN for both Wi-Fi and Ethernet).
+   - **Wired Ethernet is strongly recommended** over Wi-Fi; many LG TVs drop Wi-Fi association during extended deep standby.
+   - Set `TV_MAC` in `docker-compose.yml` to your TV's MAC address (found in **Settings > Network > Wired Connection** or **Wi-Fi Connection**). You can also provide **multiple comma-separated MAC addresses** (e.g. both Ethernet and Wi-Fi MACs) and optionally set `WOL_INTERFACE` to the server's LAN IP if the host has multiple network interfaces.
 
 4. **Install on your Phone**
    - Open Safari (iOS) or Chrome (Android).

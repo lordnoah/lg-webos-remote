@@ -9,4 +9,5 @@ services:
     volumes:
       - ./public:/app/public
     environment:
-      - TV_IP=192.168.1.29
+      - TV_IP=${TV_IP:-192.168.1.29}
+      - TV_MAC=${TV_MAC:-60:75:6c:37:6a:58}
