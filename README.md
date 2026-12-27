@@ -37,7 +37,7 @@ The easiest way to run the backend is via Docker on an always-on device in your 
 2. **Run with Docker Compose**
    Once paired, you can spin up the server.
    ```bash
-   sudo docker-compose up -d
+   sudo docker compose up -d
    ```
    This will build the Python image, mount the `public/` directory, and expose the FastAPI server on port `8000`.
 
